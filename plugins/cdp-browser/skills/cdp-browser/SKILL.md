@@ -26,7 +26,8 @@ sh "<this skill's directory>/scripts/launch-browser.sh" chrome   # or: edge
 ```
 
 The script refuses to start a second instance if the port is already in use and
-prints the browser version when ready. Profiles live in `~/.chrome-debug-profile`
+prints the browser version when ready. It opens the `Default` profile directly so
+the profile picker does not block the window. Profiles live in `~/.chrome-debug-profile`
 or `~/.edge-debug-profile` (override with `CDP_PROFILE_DIR`). Never put a profile
 directory inside a repository: it holds login cookies.
 
@@ -37,7 +38,10 @@ the MCP server gave up. Start the browser, then reconnect the server with `/mcp`
 
 - The first time a profile is used, ask the user to log in to the site in the
   debug browser window themselves. Do not type passwords, 2FA codes, or answer
-  CAPTCHAs.
+  CAPTCHAs. You may open the login page for them (`navigate_page`).
+- Ask them to turn on the site's "keep me signed in" option. Without it many
+  sites use session cookies, and the login is gone after the browser quits even
+  though the profile directory remains.
 - Whenever a login page, CAPTCHA, or "unusual activity" page appears mid-task,
   stop and ask the user to deal with it. Resume only after they say so.
 
@@ -79,11 +83,16 @@ Notes:
 ## 5. Finish
 
 Ask the user to quit the debug browser (Cmd+Q / close all its windows) when the
-work is done. The port closes with it; the profile directory keeps the login for
-next time. Confirm with `lsof -nP -iTCP:9222 -sTCP:LISTEN` (no output).
+work is done. The port closes with it; the profile directory keeps a persistent
+login ("keep me signed in") for next time. Confirm with `lsof -nP -iTCP:9222 -sTCP:LISTEN` (no output).
 
 ## Troubleshooting
 
+- **`list_pages` returns nothing**: the window may be stuck on the profile picker
+  (`chrome://profile-picker` in `curl -s http://127.0.0.1:9222/json/list`). Ask the
+  user to pick the profile, or relaunch with `--profile-directory=Default`.
+- **Logged out after a restart**: the login used session cookies. Log in again
+  with "keep me signed in" turned on.
 - **Port flag ignored / port never opens**: Chrome 136+ ignores
   `--remote-debugging-port` on the default data directory. Always pass a separate
   `--user-data-dir` (the script does).

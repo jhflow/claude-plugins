@@ -28,8 +28,9 @@ if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
 fi
 
 mkdir -p "$PROFILE"
+# --profile-directory skips the profile picker that can appear on a fresh data dir.
 nohup "$BIN" --remote-debugging-port="$PORT" --user-data-dir="$PROFILE" \
-  >/dev/null 2>&1 &
+  --profile-directory=Default >/dev/null 2>&1 &
 
 i=0
 until curl -s "http://127.0.0.1:$PORT/json/version" >/dev/null 2>&1; do

@@ -28,12 +28,14 @@
 # 1) 디버그 브라우저 띄우기 (macOS/Linux)
 sh plugins/cdp-browser/skills/cdp-browser/scripts/launch-browser.sh chrome   # 또는 edge
 
-# 2) 그 창에서 작업할 사이트에 직접 로그인 (처음 한 번)
+# 2) 그 창에서 작업할 사이트에 직접 로그인 (처음 한 번, "로그인 상태 유지"를 켠다)
 
 # 3) Claude Code에서 작업 요청. 끝나면 디버그 브라우저 종료(Cmd+Q)
 ```
 
 Claude에게 브라우저를 띄워 달라고 해도 됩니다. 스킬에 같은 절차가 들어 있습니다.
+
+"로그인 상태 유지"를 켜지 않으면 세션 쿠키로 로그인되는 사이트가 많아, 브라우저를 닫으면 프로필 폴더가 남아 있어도 로그아웃됩니다.
 
 포트를 바꾸려면 Claude Code를 시작하기 전에 `CDP_PORT`를 설정합니다. 프로필 폴더는 `CDP_PROFILE_DIR`로 바꿉니다(기본 `~/.chrome-debug-profile`, `~/.edge-debug-profile`).
 
@@ -45,4 +47,5 @@ Claude에게 브라우저를 띄워 달라고 해도 됩니다. 스킬에 같은
 
 ## 버전
 
+- 0.1.1: 실행 스크립트가 `--profile-directory=Default`로 띄워 프로필 선택 화면을 건너뜁니다. 로그인 상태 유지 안내를 추가했습니다.
 - 0.1.0: 띄우기·연결·읽기 절차, `evaluate_script` 차단. 클릭으로 쓰는 절차는 기본 원칙만 담았습니다.

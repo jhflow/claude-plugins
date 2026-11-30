@@ -9,7 +9,7 @@
     {
       "name": "cdp-browser",
       "description": "Drive a separate-profile Chrome/Edge over the remote debugging port (CDP) with Chrome DevTools MCP. Read-first workflow, human-only login, JS execution blocked.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/cdp-browser",
       "category": "productivity"
     }
