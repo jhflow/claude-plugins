@@ -1,0 +1,16 @@
+{
+  "description": "Block in-page JavaScript execution through Chrome DevTools MCP",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*chrome-devtools.*__evaluate_script",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/block-evaluate-script.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

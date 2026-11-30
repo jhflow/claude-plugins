@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "jhflow-plugins",
+  "description": "Personal Claude Code plugins",
+  "owner": {
+    "name": "jhflow"
+  },
+  "plugins": [
+    {
+      "name": "cdp-browser",
+      "description": "Drive a separate-profile Chrome/Edge over the remote debugging port (CDP) with Chrome DevTools MCP. Read-first workflow, human-only login, JS execution blocked.",
+      "version": "0.1.0",
+      "source": "./plugins/cdp-browser",
+      "category": "productivity"
+    }
+  ]
+}
